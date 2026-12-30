@@ -23,15 +23,10 @@ Akira is a made-up hair salon that shows how it works. An owner can also set up 
 
 ## How a message is handled
 
-```mermaid
-flowchart LR
-  C[Client on WhatsApp or the web chat] --> W[Webhook: check signature, skip duplicates]
-  W --> S{Can the script answer?}
-  S -- yes --> R[Reply]
-  S -- no --> A{Can Claude answer from the shop's own details?}
-  A -- yes --> G[Check amounts and links] --> R
-  A -- no --> O[Ask the owner] --> R
-```
+1. **Check it.** The webhook's signature is checked, and a message that arrives twice is handled once.
+2. **Try the script.** Bookings, orders, prices and common questions are answered without AI.
+3. **Try Claude.** If the script can't answer, Claude can, using only the shop's own details. Amounts and links are checked before the reply goes out.
+4. **Ask the owner.** If neither can answer, the question goes to the owner and the booking carries on. The owner's answer goes back in the same chat.
 
 ## Design decisions
 
